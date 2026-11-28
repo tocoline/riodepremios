@@ -19,6 +19,8 @@ export const CONTEUDO_ATUALIZADO = '2026-11-26';
 export const adsense = {
   client: (import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined) || 'ca-pub-7489608946923439',
   slot: (import.meta.env.PUBLIC_ADSENSE_SLOT as string | undefined) || '5634434194',
+  // bloco do topo: use um bloco próprio (PUBLIC_ADSENSE_SLOT_TOPO) para ver o desempenho separado; sem ele, usa o bloco padrão
+  slotTopo: (import.meta.env.PUBLIC_ADSENSE_SLOT_TOPO as string | undefined) || '',
 };
 
 // Google Analytics 4 (mesma propriedade do site antigo, para manter o histórico)

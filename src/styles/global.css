@@ -165,6 +165,13 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .ad-label { font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
 .ad-ph { width: 100%; min-height: 100px; border: 1px dashed var(--line2); border-radius: var(--r-sm); display: grid; place-items: center; color: var(--faint); font-size: .8rem; }
 .ad ins { width: 100%; }
+/* anúncio do topo: tamanho fixo por largura de tela (sem deslocar o conteúdo) */
+.ad-topo { display: flex; flex-direction: column; align-items: center; margin: 4px auto 18px; padding: 0 16px; min-height: 118px; }
+.ad-topo-ins { width: 320px; height: 100px; max-width: 100%; }
+.ad-topo-in { padding: 0; margin: 10px 0 14px; align-items: flex-start; }
+.ad-topo-hero { padding: 0; margin: 22px auto 6px; min-width: 0; }
+@media (min-width: 500px) { .ad-topo { min-height: 78px; } .ad-topo-ins { width: 468px; height: 60px; } }
+@media (min-width: 800px) { .ad-topo { min-height: 108px; } .ad-topo-ins { width: 728px; height: 90px; } }
 
 /* FAQ */
 details.faq { border-bottom: 1px solid var(--line); padding: 4px 0; }

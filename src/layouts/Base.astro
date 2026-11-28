@@ -12,8 +12,12 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   modificado?: string;
+  semAnuncioTopo?: boolean;
 }
-const { title, description, schema = [], noindex = false, image = '/og.png', type = 'website', modificado } = Astro.props;
+const { title, description, schema = [], noindex = false, image = '/og.png', type = 'website', modificado, semAnuncioTopo = false } = Astro.props;
+// bloco de anúncio do topo (todas as páginas): tamanho fixo por largura de tela, para a página não "pular" quando o anúncio carrega
+const slotTopo = adsense.slotTopo || adsense.slot;
+const anuncioTopo = !semAnuncioTopo && !!adsense.client && !!slotTopo;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 // Google exibe ~60 caracteres: o sufixo da marca só entra se couber
 const tituloBase = title.replace(/\s*\|\s*Rio de Prêmios$/, '');
@@ -74,8 +78,33 @@ const base = [
   <a href="#conteudo" class="sr-only">Pular para o conteúdo</a>
   <Header />
   <main id="conteudo">
+    {anuncioTopo && (
+      <div id="ad-topo" class="ad-topo" aria-label="Publicidade">
+        <span class="ad-label">Publicidade</span>
+        {import.meta.env.DEV ? <div class="ad-topo-ins ad-ph">Anúncio do topo</div> : <ins class="adsbygoogle ad-topo-ins" style="display:inline-block" data-ad-client={adsense.client} data-ad-slot={slotTopo}></ins>}
+      </div>
+    )}
     <slot />
   </main>
+  {anuncioTopo && (
+    <script is:inline>
+      // coloca o anúncio logo depois do título e da abertura da página (o primeiro bloco com o H1) e então o carrega
+      (function () {
+        var ad = document.getElementById('ad-topo'), main = document.getElementById('conteudo');
+        if (!ad || !main) return;
+        var alvo = main.querySelector(':scope > .phero, :scope > .hero, :scope > .vh, :scope > section.vh');
+        if (!alvo) for (var i = 0; i < main.children.length; i++) { var c = main.children[i]; if (c !== ad && (c.tagName === 'H1' || c.querySelector('h1'))) { alvo = c; break; } }
+        // nas aberturas padrão (.phero), entra logo depois do parágrafo de abertura, para ficar mais ao topo
+        var lead = alvo && alvo.classList.contains('phero') ? alvo.querySelector(':scope > .lead') : null;
+        // na home, no celular (coluna única), entra entre o texto de abertura e o cartão do resultado
+        var heroTxt = alvo && alvo.classList.contains('hero') && matchMedia('(max-width: 799px)').matches ? alvo.querySelector('.hero-txt') : null;
+        if (lead) { ad.classList.add('ad-topo-in'); lead.after(ad); }
+        else if (heroTxt) { ad.classList.add('ad-topo-hero'); heroTxt.after(ad); }
+        else if (alvo) alvo.after(ad);
+        if (ad.querySelector('ins.adsbygoogle')) (window.adsbygoogle = window.adsbygoogle || []).push({});
+      })();
+    </script>
+  )}
   <Footer />
 </body>
 </html>
