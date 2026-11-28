@@ -10,6 +10,7 @@ import { LOTERIAS, POR_SLUG, VIRADA } from '../lib/loterias';
 import { getDB, ultimosDeTodas, dbFalhou } from '../lib/db';
 import { reaisCurto } from '../lib/format';
 import { cachear, janelaVirada } from '../lib/cache';
+import Avisos from '../components/Avisos.astro';
 
 cachear(Astro);
 const ult = await ultimosDeTodas(getDB(Astro.locals));
@@ -80,6 +81,7 @@ const faq = [
         </div>
       </div>
       <Fonte atualizado={atualizado} />
+      <Avisos />
       <div class="grid g3">
         {LOTERIAS.filter((l) => l.slug !== 'mega-sena').map((l) => <ResultadoCard l={l} c={ult[l.slug]} />)}
       </div>

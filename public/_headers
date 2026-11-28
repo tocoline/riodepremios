@@ -12,3 +12,6 @@ https://riodepremios.pages.dev/*
 
 https://:version.riodepremios.pages.dev/*
   X-Robots-Tag: noindex
+
+/sw.js
+  Cache-Control: no-cache

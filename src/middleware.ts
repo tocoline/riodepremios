@@ -3,6 +3,7 @@ import { legado } from './lib/legado';
 import { indexnow } from './lib/indexnow';
 import { getDB } from './lib/db';
 import { completarAtrasados } from './lib/sincronizar';
+import { notificar } from './lib/push';
 
 const GONE = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Conteúdo removido</title><p>Este conteúdo foi removido. <a href="/">Ver os resultados das loterias</a>.</p></html>';
 
@@ -20,11 +21,11 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
 
   const res = await next();
   // em segundo plano, com intervalo mínimo: busca resultados atrasados (reserva do coletor)
-  // e avisa os buscadores (IndexNow) quando entra resultado novo
+  // e, quando entra resultado novo, avisa os buscadores (IndexNow) e os inscritos nas notificações
   const rt = (ctx.locals as any)?.runtime;
   if (rt?.ctx?.waitUntil) {
     const db = getDB(ctx.locals);
-    rt.ctx.waitUntil(completarAtrasados(db, ctx.url.host).then(() => indexnow(db, ctx.url.host)));
+    rt.ctx.waitUntil(completarAtrasados(db, ctx.url.host).then(() => Promise.all([indexnow(db, ctx.url.host), notificar(db, ctx.url.host)])));
   }
   // endereços *.pages.dev são cópias técnicas: não devem ser indexados
   if (ctx.url.hostname.endsWith('.pages.dev')) {

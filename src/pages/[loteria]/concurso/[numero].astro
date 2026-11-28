@@ -13,6 +13,7 @@ import Faq from '../../../components/Faq.astro';
 import Analise from '../../../components/Analise.astro';
 import Fonte from '../../../components/Fonte.astro';
 import Zap from '../../../components/Zap.astro';
+import Avisos from '../../../components/Avisos.astro';
 import { mensagemResultado, mensagemProximo } from '../../../lib/zap';
 import { sincronizar, resultadoAtrasado } from '../../../lib/sincronizar';
 import { POR_SLUG, DIAS, diasTexto, VIRADA, MESES } from '../../../lib/loterias';
@@ -124,6 +125,7 @@ const faqPre = prox ? [
             <a class="btn btn-sm" href={`/ferramentas/gerador-de-numeros/`}>Gerar meus jogos</a>
           </div>
           <Zap texto={mensagemProximo(l, n, dataSorteio, premioTxt)} path={`/${l.slug}/concurso/${n}/`} campanha={`proximo-${l.slug}`} rotulo="Avisar no WhatsApp" flutuante compacto />
+          <Avisos loteria={l.slug} texto={`Avise-me quando sair o resultado do concurso ${n}`} />
         </div>
         <div class="side">
           <Resposta>
@@ -183,6 +185,7 @@ const faqPre = prox ? [
             {c.acumulado ? <span class="pill hot">Acumulou!</span> : <span class="pill ok">Teve ganhador na faixa principal</span>}
           </div>
           <Zap texto={mensagemResultado(l, c, nomeEspecial ? `da ${nomeEspecial} ${anoEspecial}` : undefined)} path={`/${l.slug}/concurso/${n}/`} campanha={`concurso-${l.slug}`} rotulo="Mandar no WhatsApp" flutuante compacto />
+          <Avisos loteria={l.slug} texto={`Receber os próximos resultados da ${l.nome}`} />
         </div>
         <div class="side">
           <Resposta>

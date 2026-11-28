@@ -11,6 +11,7 @@ import Ad from '../../components/Ad.astro';
 import Autor from '../../components/Autor.astro';
 import Fonte from '../../components/Fonte.astro';
 import Zap from '../../components/Zap.astro';
+import Avisos from '../../components/Avisos.astro';
 import { mensagemResultado } from '../../lib/zap';
 import AnosNav from '../../components/AnosNav.astro';
 import { POR_SLUG, diasTexto } from '../../lib/loterias';
@@ -80,6 +81,7 @@ const schema = [{
         )}
       </Resposta>
       {c && <Zap texto={mensagemResultado(l, c)} path={`/${l.slug}/`} campanha={`resultado-${l.slug}`} rotulo="Mandar o resultado no WhatsApp" flutuante />}
+      <Avisos loteria={l.slug} />
       <div class="grid quick">
         <a class="card card-link" href={`/${l.slug}/resultados/`}><strong>Todos os resultados</strong><span class="faint small">Histórico completo</span></a>
         {l.tipo !== 'colunas' ? <a class="card card-link" href={`/${l.slug}/estatisticas/`}><strong>Estatísticas</strong><span class="faint small">Mais sorteadas e atrasadas</span></a> : <a class="card card-link" href={`/ferramentas/gerador-de-numeros/`}><strong>Gerador</strong><span class="faint small">Jogos aleatórios</span></a>}

@@ -1,0 +1,118 @@
+---
+// Botão "Avise-me quando sair o resultado": inscreve o navegador nas notificações (Web Push).
+// Sem loteria definida (ex.: home), mostra a escolha de loterias aberta.
+import { LOTERIAS, POR_SLUG } from '../lib/loterias';
+interface Props { loteria?: string; texto?: string }
+const { loteria, texto } = Astro.props;
+const l = loteria ? POR_SLUG[loteria] : null;
+const rotulo = texto ?? (l ? `Avise-me quando sair o resultado da ${l.nome}` : 'Receber os resultados no celular');
+---
+<div class="ntf card" data-loteria={loteria ?? ''} hidden>
+  <div class="ntf-ini">
+    <button type="button" class="btn btn-primary ntf-ativar"><span aria-hidden="true">🔔</span> {rotulo}</button>
+    <p class="small faint ntf-sub">Notificação grátis no celular ou no computador, minutos depois do sorteio. Sem cadastro: desative quando quiser.</p>
+  </div>
+  <details class="ntf-escolha" open={!loteria}>
+    <summary class="small">{loteria ? 'Escolher outras loterias' : 'Escolha as loterias'}</summary>
+    <div class="ntf-lots">
+      {LOTERIAS.map((x) => <label class="ntf-l"><input type="checkbox" value={x.slug} checked={loteria ? x.slug === loteria : ['mega-sena', 'lotofacil', 'quina'].includes(x.slug)} /> {x.nome}</label>)}
+    </div>
+  </details>
+  <p class="ntf-msg small" aria-live="polite"></p>
+  <div class="ntf-on" hidden>
+    <p class="ntf-on-t"><span aria-hidden="true">✅</span> <span class="ntf-lista"></span></p>
+    <div class="ntf-on-b"><button type="button" class="btn btn-sm ntf-salvar">Salvar loterias</button><button type="button" class="btn btn-sm ntf-desativar">Desativar avisos</button></div>
+  </div>
+  <p class="small faint ntf-ios" hidden>No iPhone: toque em <strong>Compartilhar</strong> <span aria-hidden="true">⎋</span> → <strong>Adicionar à Tela de Início</strong>, abra o Rio de Prêmios pelo ícone e ative os avisos por lá (exigência da Apple).</p>
+</div>
+<script>
+  const CHAVE = 'rp-avisos';
+  const NOMES: Record<string, string> = Object.fromEntries([...document.querySelectorAll<HTMLInputElement>('.ntf-l input')].map((i) => [i.value, i.parentElement!.textContent!.trim()]));
+  const ler = (): string[] | null => { try { return JSON.parse(localStorage.getItem(CHAVE) ?? 'null'); } catch { return null; } };
+  const gravar = (v: string[] | null) => { try { v ? localStorage.setItem(CHAVE, JSON.stringify(v)) : localStorage.removeItem(CHAVE); } catch { /* sem armazenamento */ } };
+  const chaveBytes = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+  const suporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const instalado = matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+
+  async function inscrever(loterias: string[]) {
+    const reg = await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.ready;
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') throw new Error(perm === 'denied' ? 'bloqueado' : 'sem-permissao');
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const { chave } = await (await fetch('/api/push/chave')).json();
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chaveBytes(chave) });
+    }
+    const r = await fetch('/api/push/inscrever', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...sub.toJSON(), loterias }) });
+    if (!r.ok) throw new Error('servidor');
+    gravar(loterias);
+    (window as any).gtag?.('event', 'avisos_ativados', { loterias: loterias.join(',') });
+  }
+  async function cancelar() {
+    const reg = await navigator.serviceWorker.getRegistration('/sw.js');
+    const sub = await reg?.pushManager.getSubscription();
+    if (sub) {
+      await fetch('/api/push/inscrever', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint, cancelar: true }) }).catch(() => null);
+      await sub.unsubscribe().catch(() => null);
+    }
+    gravar(null);
+  }
+
+  document.querySelectorAll<HTMLElement>('.ntf').forEach((el) => {
+    const lot = el.dataset.loteria;
+    const msg = el.querySelector<HTMLElement>('.ntf-msg')!;
+    const caixas = [...el.querySelectorAll<HTMLInputElement>('.ntf-l input')];
+    const marcadas = () => caixas.filter((c) => c.checked).map((c) => c.value);
+    el.hidden = false;
+    if (ios && !instalado) { // no iPhone, só funciona com o site adicionado à Tela de Início
+      for (const sel of ['.ntf-ativar', '.ntf-escolha', '.ntf-sub']) el.querySelector<HTMLElement>(sel)!.hidden = true;
+      el.querySelector<HTMLElement>('.ntf-ios')!.hidden = false;
+      return;
+    }
+    if (!suporta) { el.hidden = true; return; }
+    function mostrar() {
+      const ativas = Notification.permission === 'granted' ? ler() : null;
+      el.querySelector<HTMLElement>('.ntf-ini')!.hidden = !!ativas;
+      el.querySelector<HTMLElement>('.ntf-on')!.hidden = !ativas;
+      if (ativas) {
+        caixas.forEach((c) => (c.checked = ativas.includes(c.value)));
+        el.querySelector<HTMLElement>('.ntf-lista')!.textContent = `Avisos ativados: ${ativas.map((s) => NOMES[s] ?? s).join(', ')}`;
+        if (lot && !ativas.includes(lot)) { const c = caixas.find((x) => x.value === lot); if (c) c.checked = true; msg.textContent = `Marque ${NOMES[lot]} e toque em “Salvar loterias” para receber também esse resultado.`; }
+      }
+    }
+    async function executar(acao: () => Promise<void>, ok: string) {
+      msg.textContent = 'Um instante…';
+      try { await acao(); msg.textContent = ok; } catch (e) {
+        const m = String((e as Error).message);
+        msg.textContent = m === 'bloqueado' ? 'As notificações estão bloqueadas neste navegador. Libere em Configurações do site (ícone ao lado do endereço) e tente de novo.'
+          : m === 'sem-permissao' ? 'Você precisa permitir as notificações para receber os avisos.' : 'Não foi possível ativar agora. Tente de novo em instantes.';
+      }
+      mostrar();
+    }
+    el.querySelector('.ntf-ativar')!.addEventListener('click', () => {
+      const ls = marcadas(); if (!ls.length) { msg.textContent = 'Escolha pelo menos uma loteria.'; return; }
+      executar(() => inscrever(ls), 'Pronto! Você vai receber uma notificação de confirmação agora.');
+    });
+    el.querySelector('.ntf-salvar')!.addEventListener('click', () => {
+      const ls = marcadas(); if (!ls.length) { msg.textContent = 'Escolha pelo menos uma loteria — ou desative os avisos.'; return; }
+      executar(() => inscrever(ls), 'Loterias atualizadas.');
+    });
+    el.querySelector('.ntf-desativar')!.addEventListener('click', () => executar(cancelar, 'Avisos desativados neste aparelho.'));
+    mostrar();
+  });
+</script>
+<style is:global>
+  .ntf { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+  .ntf[hidden], .ntf [hidden] { display: none !important; }
+  .ntf-ini { display: flex; flex-direction: column; gap: 6px; }
+  .ntf-ini .btn { align-self: flex-start; }
+  .ntf-sub, .ntf-msg, .ntf-ios { margin: 0; }
+  .ntf-escolha summary { cursor: pointer; color: var(--muted); }
+  .ntf-lots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; margin-top: 8px; }
+  .ntf-l { display: flex; align-items: center; gap: 6px; font-size: .92rem; }
+  .ntf-on-t { margin: 0; font-weight: 650; }
+  .ntf-on-b { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  @media (max-width: 760px) { .ntf-ini .btn { align-self: stretch; justify-content: center; } }
+</style>
