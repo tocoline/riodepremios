@@ -9,7 +9,7 @@
     "preview": "wrangler pages dev ./dist",
     "db:migrate:local": "wrangler d1 migrations apply riodepremios --local",
     "db:migrate:remote": "wrangler d1 migrations apply riodepremios --remote",
-    "deploy": "astro build && wrangler pages deploy ./dist",
+    "deploy": "npm run build && wrangler pages deploy ./dist",
     "coletor:deploy": "wrangler deploy -c workers/coletor/wrangler.toml",
     "noticias:coletar": "NODE_USE_ENV_PROXY=1 node scripts/noticias/coletar.mjs",
     "noticias:validar": "NODE_USE_ENV_PROXY=1 node scripts/noticias/validar.mjs",
