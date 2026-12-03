@@ -5,17 +5,19 @@ Manual do agente que publica, todo dia, uma notícia por concurso sorteado. A ta
 ## Rotina (siga na ordem)
 
 1. **Atualize o repositório** na branch `main` (`git pull`). Rode `npm install` se `node_modules` não existir.
-2. **Colete os concursos do dia**: `node scripts/noticias/coletar.mjs` (ou passe a data, `AAAA-MM-DD`).
+2. **Colete os concursos do dia**: `npm run noticias:coletar` (ou passe a data: `npm run noticias:coletar -- AAAA-MM-DD`).
    - O script cria um rascunho por concurso em `src/noticias/<loteria>-<numero>.json` e a análise completa em `.noticias/contexto-<loteria>-<numero>.json`.
    - Se uma loteria aparecer como "ainda não coletado", espere 15 minutos e rode de novo, no máximo 3 vezes. Depois publique o que estiver pronto.
 3. **Escreva cada notícia** preenchendo no rascunho: `titulo`, `linhaFina`, `html`, `tags` e, se quiser, um sufixo no `slug`.
    - Use **apenas** os números do arquivo de contexto e do campo `dados`. Nunca calcule, arredonde de outro jeito nem invente valores.
    - **Não altere** `dados`, `fatos`, `numero`, `data` nem `loteria`.
-   - `video`: deixe como o coletor preencheu. Nunca invente um ID do YouTube.
-4. **Valide e carimbe**: `node scripts/noticias/validar.mjs --publicar`. Corrija todos os ERROS e rode de novo até passar. Leia os avisos.
+   - `video`: o coletor procura a transmissão do dia no canal oficial da Caixa no YouTube (@caixa). Se veio `null` porque o vídeo ainda não estava no canal, rode `npm run noticias:video` mais tarde para preencher. Nunca invente um ID do YouTube.
+4. **Valide e carimbe**: `npm run noticias:validar -- --publicar`. Corrija todos os ERROS e rode de novo até passar. Leia os avisos.
 5. **Confira o build**: `npm run build`. Se falhar, corrija. Não publique com o build quebrado.
 6. **Publique**: faça commit de `src/noticias/` com a mensagem `Notícias dos concursos de DD/MM/AAAA` e dê push na `main`. O Cloudflare Pages publica sozinho.
 7. **Relate** em poucas linhas: quais notícias saíram, os links (`https://www.riodepremios.com.br/noticias/<slug>/`) e qualquer problema.
+
+Use sempre os comandos `npm run noticias:*`: eles ativam o proxy de rede do ambiente para o Node.
 
 ## Como escrever (padrão Google Notícias)
 

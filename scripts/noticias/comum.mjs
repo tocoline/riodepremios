@@ -21,7 +21,7 @@ export async function getJSON(url, tentativas = 3) {
 }
 
 // Canal oficial da Caixa no YouTube, onde os sorteios são transmitidos ao vivo.
-const CANAL_CAIXA = process.env.RP_CANAL_YOUTUBE ?? 'https://www.youtube.com/@canalcaixa/streams';
+const CANAL_CAIXA = process.env.RP_CANAL_YOUTUBE ?? 'https://www.youtube.com/@caixa/streams';
 
 /**
  * Procura a transmissão do sorteio do dia no canal da Caixa (título com a data dd/mm/aaaa ou dd/mm).
@@ -34,12 +34,16 @@ export async function buscarVideo(dia) {
     if (!r.ok) return null;
     const html = await r.text();
     const vistos = new Set();
-    for (const m2 of html.matchAll(/"videoId":"([\w-]{11})"[\s\S]{0,900}?"title":\{"runs":\[\{"text":"([^"]+)"/g)) {
-      const [, id, titulo] = m2;
+    const dataTxt = `${d}/${m}/${y}`;
+    for (const mt of html.matchAll(/"videoId":"([\w-]{11})"/g)) {
+      const id = mt[1];
       if (vistos.has(id)) continue; vistos.add(id);
+      const trecho = html.slice(mt.index, mt.index + 2500);
+      const titulo = (/"title":\{"runs":\[\{"text":"([^"]+)"/.exec(trecho) ?? /"title":\{"content":"([^"]+)"/.exec(trecho) ?? [])[1];
+      if (!titulo) continue;
       const t = titulo.toLowerCase();
-      const temData = t.includes(`${d}/${m}/${y}`) || t.includes(`${d}/${m}/${y.slice(2)}`) || new RegExp(`\\b${d}/${m}\\b`).test(t);
-      if (temData && /sorteio|loteria/.test(t)) return { youtubeId: id, titulo, publicado: `${dia}T20:00:00-03:00` };
+      // transmissão diária: "Loterias Caixa | 02/12/2026" (a da Loteria Federal é outro vídeo)
+      if (t.includes(dataTxt) && t.includes('loterias') && !t.includes('federal')) return { youtubeId: id, titulo, publicado: `${dia}T20:00:00-03:00` };
     }
   } catch { /* YouTube indisponível neste ambiente */ }
   return null;
