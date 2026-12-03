@@ -3,6 +3,7 @@ import { LOTERIAS, POR_API, VIRADA } from './loterias';
 import { DEZENAS_FECHAMENTO } from './fechamento';
 const FECHAMENTOS_ATUALIZADO = '2026-11-28';
 import { GUIAS } from './guias';
+import { NOTICIAS, urlNoticia } from './noticias';
 import { SITE, CONTEUDO_ATUALIZADO } from './site';
 import { RP, edicoesPublicadas, dataEdicao, proximaEdicao } from './riodepremios';
 import { resumo, type Resumo } from './resumo';
@@ -42,6 +43,8 @@ export async function paginas(db: any): Promise<Url[]> {
     ...['/estatisticas/', '/ferramentas/', '/guias/', '/sobre/', '/sobre/equipe-editorial/', '/autores/cinthia-carla-pereira/', '/metodologia/', '/jogo-responsavel/', '/contato/', '/politica-de-privacidade/', '/termos/',
       '/ferramentas/conferidor/', '/ferramentas/gerador-de-numeros/', '/ferramentas/calculadora-de-probabilidades/', '/ferramentas/calculadora-de-bolao/', '/ferramentas/premio-liquido/'].map((loc) => ({ loc, lastmod: fixo })),
     ...GUIAS.map((g) => ({ loc: `/guias/${g.slug}/`, lastmod: max(g.atualizado, fixo) })),
+    ...(NOTICIAS.length ? [{ loc: '/noticias/', lastmod: d10(NOTICIAS[0].publicado) }] : []),
+    ...NOTICIAS.map((n) => ({ loc: urlNoticia(n), lastmod: d10(n.atualizado || n.publicado) })),
   ];
   for (const l of LOTERIAS) {
     const a = atu[l.api] ?? fixo;

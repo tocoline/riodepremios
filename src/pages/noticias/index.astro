@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Ad from '../../components/Ad.astro';
+import { NOTICIAS, loteriaDe, urlNoticia, imagemNoticia } from '../../lib/noticias';
+import { SITE } from '../../lib/site';
+import { dataBR } from '../../lib/format';
+
+const lista = NOTICIAS.slice(0, 90);
+const dias = [...new Set(lista.map((n) => n.data))];
+const titulo = 'Notícias das loterias: resultados e análises dos concursos do dia';
+const desc = 'Notícias diárias sobre os sorteios da Mega-Sena, Lotofácil, Quina e demais loterias da Caixa: dezenas, ganhadores, prêmios acumulados e análise de cada concurso.';
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: titulo, description: desc, url: `${SITE.url}/noticias/`, inLanguage: 'pt-BR',
+  mainEntity: { '@type': 'ItemList', itemListElement: lista.slice(0, 20).map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${urlNoticia(n)}` })) } }];
+---
+<Base title={titulo} description={desc} schema={schema} modificado={lista[0]?.publicado}>
+  <div class="wrap phero">
+    <Crumbs itens={[{ nome: 'Notícias' }]} />
+    <h1>Notícias das loterias</h1>
+    <p class="lead">Resultados e análises dos concursos do dia, publicados logo após os sorteios da Caixa.</p>
+  </div>
+  <section class="wrap section-sm">
+    {lista.length === 0 && <p class="muted">As primeiras notícias serão publicadas após os próximos sorteios.</p>}
+    {dias.map((dia, i) => (
+      <>
+        <h2 class="dia">{dataBR(dia, true)}</h2>
+        <div class="grid g3 lista">
+          {lista.filter((n) => n.data === dia).map((n, j) => (
+            <a class="card card-link item" href={urlNoticia(n)} style={`--c:${loteriaDe(n).cor}`}>
+              <img src={imagemNoticia(n)} alt={n.imagemAlt} width="1200" height="675" loading={i === 0 && j < 3 ? 'eager' : 'lazy'} />
+              <span class="small eyebrow">{loteriaDe(n).nome} · concurso {n.numero}</span>
+              <strong>{n.titulo}</strong>
+              <span class="small muted">{n.linhaFina}</span>
+            </a>
+          ))}
+        </div>
+        {i === 0 && <Ad />}
+      </>
+    ))}
+  </section>
+</Base>
+<style>
+  .dia { font-size: 1.15rem; margin: 28px 0 12px; text-transform: capitalize; }
+  .item { display: flex; flex-direction: column; gap: 6px; }
+  .item img { width: 100%; height: auto; border-radius: 10px; margin-bottom: 4px; }
+  .item .eyebrow { color: var(--c); font-weight: 600; }
+</style>

@@ -17,4 +17,5 @@ Allow: /
 
 Sitemap: https://www.riodepremios.com.br/sitemap-index.xml
 Sitemap: https://www.riodepremios.com.br/sitemap-concursos.xml
+Sitemap: https://www.riodepremios.com.br/sitemap-noticias.xml
 `, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

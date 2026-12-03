@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Bolas from '../../components/Bolas.astro';
+import Ad from '../../components/Ad.astro';
+import { NOTICIAS, loteriaDe, urlNoticia, imagemNoticia, relacionadas, type Noticia } from '../../lib/noticias';
+import { SITE, AUTORA, autoraLD } from '../../lib/site';
+import { dataBR, reais, reaisCurto, numero } from '../../lib/format';
+
+export function getStaticPaths() { return NOTICIAS.map((n) => ({ params: { slug: n.slug }, props: { n } })); }
+const { n } = Astro.props as { n: Noticia };
+const l = loteriaDe(n);
+const d = n.dados;
+const dig = l.tipo === 'colunas' ? 1 : 2;
+const url = `${SITE.url}${urlNoticia(n)}`;
+const imagem = imagemNoticia(n);
+const quando = (iso: string) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const dupla = l.slug === 'dupla-sena';
+const nf = l.faixas.length;
+const tabelas = dupla
+  ? [{ t: '1º sorteio', p: d.premiacoes.filter((p) => p.faixa <= nf) }, { t: '2º sorteio', p: d.premiacoes.filter((p) => p.faixa > nf) }]
+  : [{ t: '', p: d.premiacoes }];
+const cidades = (d.cidades_ganhadoras ?? []).filter((c) => c.cidade);
+const outras = relacionadas(n);
+const yt = n.video?.youtubeId;
+
+const schema: object[] = [{
+  '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.titulo, description: n.linhaFina, inLanguage: 'pt-BR',
+  image: [new URL(imagem, SITE.url).href], datePublished: n.publicado, dateModified: n.atualizado || n.publicado,
+  mainEntityOfPage: url, articleSection: l.nome, keywords: n.tags.join(', '),
+  author: { '@type': 'Organization', name: `Redação ${SITE.nome}`, url: `${SITE.url}/sobre/equipe-editorial/` }, editor: autoraLD(),
+  publisher: { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.nome, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 } },
+  isBasedOn: `${SITE.url}/${l.slug}/concurso/${n.numero}/`,
+  ...(yt ? { video: { '@type': 'VideoObject', name: n.video!.titulo, description: `Transmissão oficial do sorteio da ${l.nome}, concurso ${n.numero}.`, thumbnailUrl: [`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`], uploadDate: n.video!.publicado ?? `${n.data}T20:00:00-03:00`, embedUrl: `https://www.youtube.com/embed/${yt}`, contentUrl: `https://www.youtube.com/watch?v=${yt}` } } : {}),
+}];
+---
+<Base title={n.titulo} description={n.linhaFina} schema={schema} image={imagem} type="article" modificado={n.atualizado || n.publicado}>
+  <div class="narrow phero">
+    <Crumbs itens={[{ nome: 'Notícias', url: '/noticias/' }, { nome: l.nome, url: `/${l.slug}/` }, { nome: `Concurso ${n.numero}` }]} />
+    <span class="pill" style={`--c:${l.cor}`}>{l.nome} · concurso {n.numero}</span>
+    <h1>{n.titulo}</h1>
+    <p class="lead">{n.linhaFina}</p>
+    <div class="byline small">
+      <p>Por <a href="/sobre/equipe-editorial/">Redação {SITE.nome}</a> · Edição: <a href={`/autores/${AUTORA.slug}/`}>{AUTORA.nome}</a></p>
+      <p class="faint">Publicado em <time datetime={n.publicado}>{quando(n.publicado)}</time>{n.atualizado && n.atualizado !== n.publicado && <> · Atualizado em <time datetime={n.atualizado}>{quando(n.atualizado)}</time></>}</p>
+    </div>
+  </div>
+
+  <article class="narrow">
+    <figure class="hero-img">
+      <img src={imagem} alt={n.imagemAlt} width="1200" height="675" loading="eager" fetchpriority="high" />
+      <figcaption class="small faint">{n.imagemAlt}. Arte: {SITE.nome}.</figcaption>
+    </figure>
+
+    <section class="card resultado" aria-label="Resultado oficial">
+      <p class="small faint" style="margin:0 0 8px">Resultado oficial · {l.nome} {n.numero} · {dataBR(n.data, true)}</p>
+      {dupla && <p class="small" style="margin:0 0 4px"><strong>1º sorteio</strong></p>}
+      <Bolas dezenas={l.tipo === 'colunas' ? (d.dezenas_ordem ?? d.dezenas) : d.dezenas} cor={l.cor} digitos={dig} />
+      {dupla && d.dezenas2 && <><p class="small" style="margin:10px 0 4px"><strong>2º sorteio</strong></p><Bolas dezenas={d.dezenas2} cor={l.cor} /></>}
+      {d.extra?.trevos && <p class="small" style="margin:10px 0 0">Trevos: <strong>{d.extra.trevos.join(' e ')}</strong></p>}
+      {d.extra?.time && <p class="small" style="margin:10px 0 0">Time do Coração: <strong>{d.extra.time}</strong></p>}
+      {d.extra?.mes && <p class="small" style="margin:10px 0 0">Mês da Sorte: <strong>{d.extra.mes}</strong></p>}
+      <p class="small" style="margin:12px 0 0">{d.acumulado ? 'Acumulou' : 'Teve ganhador na faixa principal'}{d.proximo_estimativa ? ` · Próximo concurso (${d.proximo_numero}${d.proximo_data ? `, ${dataBR(d.proximo_data)}` : ''}): ${reaisCurto(d.proximo_estimativa)}` : ''}</p>
+    </section>
+
+    <div class="prose" style="margin-top:24px" set:html={n.html} />
+
+    {yt && (
+      <section class="video" style="margin-top:28px">
+        <h2>Assista ao sorteio</h2>
+        <div class="yt" data-id={yt}>
+          <button type="button" aria-label={`Reproduzir: ${n.video!.titulo}`}>
+            <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt={n.video!.titulo} width="480" height="360" loading="lazy" />
+            <span class="play" aria-hidden="true">▶</span>
+          </button>
+        </div>
+        <p class="small faint">{n.video!.titulo} · Transmissão oficial da Caixa no YouTube.</p>
+      </section>
+    )}
+
+    <Ad />
+
+    <section style="margin-top:28px">
+      <h2>Premiação do concurso {n.numero}</h2>
+      {tabelas.map((tb) => (
+        <>
+          {tb.t && <h3>{tb.t}</h3>}
+          <div class="table-wrap"><table><thead><tr><th>Faixa</th><th class="num">Ganhadores</th><th class="num">Prêmio por aposta</th></tr></thead><tbody>
+            {tb.p.map((p) => <tr><td>{p.descricao}</td><td class="num">{numero(p.ganhadores)}</td><td class="num">{p.ganhadores ? reais(p.premio) : '—'}</td></tr>)}
+          </tbody></table></div>
+        </>
+      ))}
+      {d.arrecadacao ? <p class="small faint">Arrecadação total: {reais(d.arrecadacao)}.{d.local ? ` Sorteio realizado no ${d.local}.` : ''}</p> : null}
+    </section>
+
+    {cidades.length > 0 && (
+      <section style="margin-top:24px">
+        <h2>Onde saíram os prêmios principais</h2>
+        <ul>{cidades.map((c) => <li>{c.cidade === 'CANAL ELETRONICO' ? 'Canal eletrônico (internet)' : `${c.cidade}${c.uf && c.uf !== '--' ? ` (${c.uf})` : ''}`}{c.ganhadores > 1 ? ` — ${c.ganhadores} apostas` : ''}</li>)}</ul>
+      </section>
+    )}
+
+    {n.fatos.length > 0 && (
+      <section class="card" style="margin-top:24px">
+        <h2 style="margin-top:0;font-size:1.2rem">Raio-x do concurso {n.numero}</h2>
+        <dl class="fatos">{n.fatos.map((f) => <div><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>)}</dl>
+        <p class="small faint" style="margin-bottom:0">Calculado pelo {SITE.nome} com o histórico oficial de resultados. Sorteios são independentes: dados passados não preveem os próximos.</p>
+      </section>
+    )}
+
+    <nav class="card" style="margin-top:24px" aria-label="Ferramentas">
+      <h2 style="margin-top:0;font-size:1.2rem">Confira sua aposta</h2>
+      <ul style="margin:0;padding-left:1.2em">
+        <li><a href={`/${l.slug}/concurso/${n.numero}/`}>Página completa do concurso {n.numero} da {l.nome}</a></li>
+        <li><a href={`/${l.slug}/conferir/`}>Conferir minha aposta da {l.nome}</a></li>
+        {l.tipo !== 'colunas' && <li><a href={`/${l.slug}/numeros-atrasados/`}>Números mais atrasados da {l.nome}</a></li>}
+        {d.proximo_numero && <li><a href={`/${l.slug}/concurso/${d.proximo_numero}/`}>Palpites e horário do concurso {d.proximo_numero}</a></li>}
+      </ul>
+    </nav>
+
+    <p class="small faint" style="margin-top:20px">Fonte dos números: Caixa Econômica Federal. Confira sempre o resultado nos canais oficiais antes de resgatar um prêmio. Jogue com responsabilidade: <a href="/jogo-responsavel/">saiba mais</a>.</p>
+
+    {outras.length > 0 && (
+      <aside class="card" style="margin-top:24px">
+        <h2 style="margin-top:0;font-size:1.2rem">Mais notícias</h2>
+        <ul style="margin:0;padding-left:1.2em">{outras.map((o) => <li><a href={urlNoticia(o)}>{o.titulo}</a></li>)}</ul>
+      </aside>
+    )}
+  </article>
+</Base>
+<style>
+  .byline { margin-top: 14px; } .byline p { margin: 0; }
+  .hero-img { margin: 0 0 20px; } .hero-img img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .hero-img figcaption { margin-top: 6px; }
+  .fatos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; margin: 0; }
+  .fatos dt { font-size: .82rem; color: var(--muted); } .fatos dd { margin: 0; font-weight: 600; }
+  .yt button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; border-radius: 14px; overflow: hidden; cursor: pointer; aspect-ratio: 16 / 9; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+  .yt .play { position: absolute; inset: 0; margin: auto; width: 72px; height: 50px; border-radius: 12px; background: #e00; color: #fff; font-size: 24px; display: grid; place-items: center; }
+  .yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+</style>
+<script>
+  // Carrega o player do YouTube só no clique (página leve para o Core Web Vitals)
+  document.querySelectorAll<HTMLElement>('.yt').forEach((el) => el.querySelector('button')?.addEventListener('click', () => {
+    el.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1" title="Vídeo do sorteio" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  }));
+</script>

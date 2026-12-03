@@ -1,0 +1,139 @@
+{
+  "slug": "mais-milionaria-412-acumula-e-vai-a-121-milhoes",
+  "loteria": "mais-milionaria",
+  "numero": 412,
+  "data": "2026-12-02",
+  "publicado": "2026-12-02T22:58:16-03:00",
+  "atualizado": "2026-12-02T22:58:16-03:00",
+  "titulo": "+Milionária 412 acumula e prêmio sobe para R$ 121 milhões; aposta acerta os seis números sem os trevos",
+  "linhaFina": "Saíram as dezenas 04, 11, 36, 40, 49 e 50 e os trevos 2 e 6. Um bilhete acertou os seis números, mas não os dois trevos, e recebe R$ 226.801,66.",
+  "html": "<p>A <strong>+Milionária</strong> acumulou mais uma vez e o prêmio principal estimado para o próximo concurso chegou a <strong>R$ 121 milhões</strong>. No sorteio do concurso 412, realizado nesta quarta-feira (2) no Espaço da Sorte, em São Paulo, foram sorteadas as dezenas <strong>04 - 11 - 36 - 40 - 49 - 50</strong> e os trevos <strong>2</strong> e <strong>6</strong>.</p>\n<p>Uma aposta chegou perto: acertou os seis números, mas não os dois trevos. O bilhete se encaixou na segunda faixa de premiação (seis acertos com um ou nenhum trevo) e vai receber <strong>R$ 226.801,66</strong>.</p>\n\n<h2>Por que acertar seis números não basta</h2>\n<p>Na +Milionária, o prêmio máximo exige acertar os seis números entre 1 e 50 e também os dois trevos, sorteados entre 1 e 6. É essa exigência dupla que torna o jogo o mais difícil das loterias da Caixa: com a aposta simples, a chance de levar a faixa principal é de 1 em 238.360.500. Por isso, o prêmio costuma acumular por várias semanas seguidas.</p>\n<p>A faixa de cinco números com os dois trevos teve três ganhadores, com R$ 60.480,45 cada. Outros 31 bilhetes fizeram cinco acertos com um ou nenhum trevo e recebem R$ 5.852,95.</p>\n\n<h2>Premiação completa</h2>\n<p>As faixas intermediárias também tiveram muitos ganhadores. Com quatro números e dois trevos, 108 apostas receberão R$ 1.800,01 cada. Com quatro números e um ou nenhum trevo, 1.764 apostas ganham R$ 110,20. Nas faixas de prêmio fixo, 2.178 apostas acertaram três números e dois trevos (R$ 50), 17.493 acertaram três números e um trevo (R$ 24), 16.030 fizeram dois números e dois trevos (R$ 12) e 129.565 acertaram dois números e um trevo (R$ 6).</p>\n<p>O concurso 412 arrecadou R$ 11.390.502,00.</p>\n\n<h2>Números do sorteio</h2>\n<p>O resultado teve quatro dezenas pares e duas ímpares, e as duas maiores saíram em sequência (49 e 50). A soma dos seis números chegou a 190. Nenhuma dezena repetiu o concurso anterior. A primeira bola a sair do globo foi a 49.</p>\n\n<h2>Próximo concurso</h2>\n<p>O <a href=\"/mais-milionaria/concurso/413/\">concurso 413</a> tem prêmio estimado de R$ 121 milhões. A aposta mínima, com seis números e dois trevos, custa R$ 6, e é possível marcar até 12 números e seis trevos, com custo maior. As apostas podem ser feitas nas lotéricas, no aplicativo Loterias Caixa e no site oficial até as 19h do dia do sorteio. Aposte com moderação.</p>\n<p>Confira se o seu jogo foi premiado na <a href=\"/mais-milionaria/conferir/\">ferramenta de conferência</a> ou veja a <a href=\"/mais-milionaria/concurso/412/\">página completa do concurso 412</a>.</p>",
+  "tags": [
+    "+Milionária",
+    "+Milionária 412",
+    "resultado +Milionária",
+    "prêmio acumulado"
+  ],
+  "imagemAlt": "Dezenas sorteadas no concurso 412 da +Milionária: 04 - 11 - 36 - 40 - 49 - 50",
+  "video": null,
+  "dados": {
+    "dezenas": [
+      4,
+      11,
+      36,
+      40,
+      49,
+      50
+    ],
+    "dezenas_ordem": [
+      49,
+      40,
+      11,
+      36,
+      50,
+      4,
+      6,
+      2
+    ],
+    "dezenas2": null,
+    "extra": {
+      "trevos": [
+        2,
+        6
+      ]
+    },
+    "premiacoes": [
+      {
+        "faixa": 1,
+        "descricao": "6 acertos + 2 trevos",
+        "ganhadores": 0,
+        "premio": 0
+      },
+      {
+        "faixa": 2,
+        "descricao": "6 acertos + 1 ou nenhum trevo",
+        "ganhadores": 1,
+        "premio": 226801.66
+      },
+      {
+        "faixa": 3,
+        "descricao": "5 acertos + 2 trevos",
+        "ganhadores": 3,
+        "premio": 60480.45
+      },
+      {
+        "faixa": 4,
+        "descricao": "5 acertos + 1 ou nenhum trevo",
+        "ganhadores": 31,
+        "premio": 5852.95
+      },
+      {
+        "faixa": 5,
+        "descricao": "4 acertos + 2 trevos",
+        "ganhadores": 108,
+        "premio": 1800.01
+      },
+      {
+        "faixa": 6,
+        "descricao": "4 acertos + 1 ou nenhum trevo",
+        "ganhadores": 1764,
+        "premio": 110.2
+      },
+      {
+        "faixa": 7,
+        "descricao": "3 acertos + 2 trevos",
+        "ganhadores": 2178,
+        "premio": 50
+      },
+      {
+        "faixa": 8,
+        "descricao": "3 acertos + 1 trevo",
+        "ganhadores": 17493,
+        "premio": 24
+      },
+      {
+        "faixa": 9,
+        "descricao": "2 acertos + 2 trevos",
+        "ganhadores": 16030,
+        "premio": 12
+      },
+      {
+        "faixa": 10,
+        "descricao": "2 acertos + 1 trevo",
+        "ganhadores": 129565,
+        "premio": 6
+      }
+    ],
+    "acumulado": true,
+    "arrecadacao": 11390502,
+    "proximo_numero": 413,
+    "proximo_data": "2026-12-04",
+    "proximo_estimativa": 121000000,
+    "acumulado_especial": 0,
+    "local": "Espaço da Sorte — SAO PAULO, SP",
+    "cidades_ganhadoras": null,
+    "especial": false
+  },
+  "fatos": [
+    {
+      "rotulo": "Faixa principal",
+      "valor": "Sem ganhador — acumulou"
+    },
+    {
+      "rotulo": "Prêmio estimado do concurso 413",
+      "valor": "R$ 121 milhões"
+    },
+    {
+      "rotulo": "Pares e ímpares",
+      "valor": "4 pares · 2 ímpares"
+    },
+    {
+      "rotulo": "Soma das dezenas",
+      "valor": "190"
+    },
+    {
+      "rotulo": "Repetidas do concurso anterior",
+      "valor": "nenhuma"
+    }
+  ]
+}
