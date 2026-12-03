@@ -133,7 +133,6 @@ const faqPre = prox ? [
           <Resposta>
             <p>O concurso <strong>{n} da {l.nome}</strong> será sorteado <strong>{diaSemana}, {dataBR(dataSorteio)}, às {horaTxt}</strong> (horário de Brasília).{premioTxt ? <> O prêmio estimado é de <strong>{premioTxt}</strong>.</> : ''}{ehVirada ? <> É a <a href="/mega-da-virada/">Mega da Virada {VIRADA.ano}</a>, que não acumula. Acompanhe o <a href={`/mega-da-virada/${VIRADA.ano}/`}>resultado ao vivo</a> e deixe seus jogos salvos para a <a href="/mega-da-virada/conferir/">conferência automática</a>.</> : ''} A aposta mínima custa {reais(l.preco)}. O resultado será publicado nesta página automaticamente, minutos após o sorteio.</p>
           </Resposta>
-          {noticia && <p class="small" style="margin:10px 0 0">📰 <a href={urlNoticia(noticia)}><strong>Leia a notícia:</strong> {noticia.titulo}</a></p>}
           <figure class="hero-img"><img src={imagem} alt={`${l.nome} concurso ${n} — ${dataBR(dataSorteio)}`} width="1200" height="675" loading="eager" /></figure>
         </div>
       </section>
@@ -196,6 +195,7 @@ const faqPre = prox ? [
             {c.acumulado ? ' Ninguém acertou a faixa principal.' : ` ${c.premiacoes[0]?.ganhadores ?? ''} aposta(s) acertaram a faixa principal${c.premiacoes[0]?.premio ? `, levando ${reais(c.premiacoes[0].premio)} cada` : ''}.`}
             {c.proximo_numero ? <> O <a href={`/${l.slug}/concurso/${c.proximo_numero}/`}>próximo concurso ({c.proximo_numero})</a>{c.proximo_estimativa ? ` tem prêmio estimado em ${reaisCurto(c.proximo_estimativa)}` : ''}.</> : ''}</p>
           </Resposta>
+          {noticia && <p class="small" style="margin:10px 0 0">📰 <a href={urlNoticia(noticia)}><strong>Leia a notícia:</strong> {noticia.titulo}</a></p>}
           <figure class="hero-img"><img src={imagem} alt={`Resultado ${l.nome} ${n}: ${dz}`} width="1200" height="675" loading="eager" /></figure>
         </div>
       </section>
