@@ -1,0 +1,129 @@
+{
+  "slug": "timemania-2476-75-concursos-sem-ganhador",
+  "loteria": "timemania",
+  "numero": 2476,
+  "data": "2026-12-03",
+  "publicado": "2026-12-04T06:17:49-03:00",
+  "atualizado": "2026-12-04T06:17:49-03:00",
+  "titulo": "Timemania 2476 chega a 75 concursos sem ganhador e prêmio vai a R$ 33 milhões",
+  "linhaFina": "As dezenas 06, 25, 29, 34, 53, 59 e 69 saíram na quinta-feira (3), e o América-MG foi o Time do Coração. Ninguém acerta os sete números desde junho.",
+  "html": "<p>A <strong>Timemania</strong> segue sem ganhador. Nenhuma aposta acertou as sete dezenas do concurso 2476, sorteado nesta quinta-feira (3) em São Paulo, e o prêmio estimado para o próximo concurso chegou a <strong>R$ 33 milhões</strong>. Os números sorteados foram <strong>06 - 25 - 29 - 34 - 53 - 59 - 69</strong>, e o Time do Coração foi o <strong>América-MG</strong>.</p>\n\n<h2>Quase seis meses de acúmulo</h2>\n<p>Já são 75 concursos consecutivos sem acertador na faixa principal. O último prêmio máximo foi pago no concurso 2401, sorteado em 9 de junho. Desde então, o valor vem crescendo sorteio após sorteio.</p>\n<p>Nas faixas secundárias, quatro apostas acertaram seis dezenas e recebem R$ 53.699,23 cada. Outras 204 fizeram cinco pontos e levam R$ 1.504,18. Com quatro acertos foram 3.681 apostas, que ganham R$ 10,50, e 35.376 acertaram três números, com prêmio de R$ 3,50. Quem marcou o América-MG como Time do Coração, 16.654 apostas, recebe R$ 8,50. A arrecadação do concurso foi de R$ 3.676.578,50.</p>\n\n<h2>A dezena menos sorteada da história apareceu</h2>\n<p>Entre as sete dezenas, a 53 chama atenção: ela é a que menos saiu em toda a série histórica da Timemania e não aparecia havia nove concursos. A 25 foi a que voltou depois do maior intervalo, 15 concursos, seguida da 29 (12) e da 69 (10).</p>\n<p>A 59 foi a única dezena repetida do concurso anterior, e a primeira a ser sorteada. O resultado teve dois pares e cinco ímpares, sem números em sequência, e soma 275.</p>\n<p>Entre as dezenas que seguem ausentes, a mais atrasada agora é a 35, que não sai há 46 concursos. Logo atrás aparecem 63 (45), 78 (41), 36 e 66 (ambas com 38). Como os sorteios são independentes, esses atrasos não indicam quais números têm mais chance no próximo concurso.</p>\n\n<h2>Quando é o próximo sorteio</h2>\n<p>O <a href=\"/timemania/concurso/2477/\">concurso 2477</a> será sorteado no domingo (6). As apostas podem ser feitas até as 19h (horário de Brasília) nas lotéricas e nos canais digitais da Caixa. Na Timemania, o apostador escolhe dez números e um Time do Coração, e a aposta custa R$ 3,50. Aposte com moderação.</p>\n<p>Para conferir seu bilhete, use a página de <a href=\"/timemania/conferir/\">conferência de apostas</a> ou veja o <a href=\"/timemania/concurso/2476/\">resultado completo do concurso 2476</a>.</p>",
+  "tags": [
+    "Timemania",
+    "Timemania 2476",
+    "resultado Timemania",
+    "Timemania acumulada",
+    "prêmio acumulado"
+  ],
+  "imagemAlt": "Dezenas sorteadas no concurso 2476 da Timemania: 06 - 25 - 29 - 34 - 53 - 59 - 69",
+  "video": {
+    "youtubeId": "OlwL68LQags",
+    "titulo": "Loterias Caixa | 03/12/2026",
+    "publicado": "2026-12-03T20:00:00-03:00"
+  },
+  "dados": {
+    "dezenas": [
+      6,
+      25,
+      29,
+      34,
+      53,
+      59,
+      69
+    ],
+    "dezenas_ordem": [
+      59,
+      6,
+      25,
+      53,
+      34,
+      69,
+      29
+    ],
+    "dezenas2": null,
+    "extra": {
+      "time": "AMERICA /MG"
+    },
+    "premiacoes": [
+      {
+        "faixa": 1,
+        "descricao": "7 acertos",
+        "ganhadores": 0,
+        "premio": 0
+      },
+      {
+        "faixa": 2,
+        "descricao": "6 acertos",
+        "ganhadores": 4,
+        "premio": 53699.23
+      },
+      {
+        "faixa": 3,
+        "descricao": "5 acertos",
+        "ganhadores": 204,
+        "premio": 1504.18
+      },
+      {
+        "faixa": 4,
+        "descricao": "4 acertos",
+        "ganhadores": 3681,
+        "premio": 10.5
+      },
+      {
+        "faixa": 5,
+        "descricao": "3 acertos",
+        "ganhadores": 35376,
+        "premio": 3.5
+      },
+      {
+        "faixa": 6,
+        "descricao": "Time do Coração",
+        "ganhadores": 16654,
+        "premio": 8.5
+      }
+    ],
+    "acumulado": true,
+    "arrecadacao": 3676578.5,
+    "proximo_numero": 2477,
+    "proximo_data": "2026-12-06",
+    "proximo_estimativa": 33000000,
+    "acumulado_especial": 0,
+    "local": "ESPAÇO DA SORTE em SÃO PAULO, SP",
+    "cidades_ganhadoras": null,
+    "especial": false
+  },
+  "fatos": [
+    {
+      "rotulo": "Faixa principal",
+      "valor": "Sem ganhador — acumulou"
+    },
+    {
+      "rotulo": "Prêmio estimado do concurso 2477",
+      "valor": "R$ 33 milhões"
+    },
+    {
+      "rotulo": "Pares e ímpares",
+      "valor": "2 pares · 5 ímpares"
+    },
+    {
+      "rotulo": "Soma das dezenas",
+      "valor": "275"
+    },
+    {
+      "rotulo": "Repetidas do concurso anterior",
+      "valor": "59"
+    },
+    {
+      "rotulo": "Dezena que mais tempo ficou sem sair",
+      "valor": "25 (15 concursos)"
+    },
+    {
+      "rotulo": "Mais atrasada após este sorteio",
+      "valor": "35 (46 concursos)"
+    },
+    {
+      "rotulo": "Concursos seguidos sem ganhador",
+      "valor": "75"
+    }
+  ]
+}
