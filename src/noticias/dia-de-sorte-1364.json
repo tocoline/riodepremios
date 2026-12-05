@@ -1,0 +1,122 @@
+{
+  "slug": "dia-de-sorte-1364-oitavo-acumulo-dezembro",
+  "loteria": "dia-de-sorte",
+  "numero": 1364,
+  "data": "2026-12-04",
+  "publicado": "2026-12-04T22:43:59-03:00",
+  "atualizado": "2026-12-04T22:43:59-03:00",
+  "titulo": "Dia de Sorte 1364 acumula pela oitava vez seguida e prêmio chega a R$ 2 milhões",
+  "linhaFina": "As dezenas 02, 04, 05, 09, 13, 26 e 30 saíram na sexta-feira (4), com Dezembro como Mês da Sorte. Ninguém acerta os sete números desde 25 de novembro.",
+  "html": "<p>Mais um sorteio do <strong>Dia de Sorte</strong> terminou sem ganhador na faixa principal. Ninguém acertou as sete dezenas do concurso 1364, sorteado nesta sexta-feira (4), e o prêmio estimado para domingo (6) é de <strong>R$ 2 milhões</strong>. Saíram <strong>02 - 04 - 05 - 09 - 13 - 26 - 30</strong>, e o Mês da Sorte foi <strong>Dezembro</strong>.</p>\n\n<h2>Oito concursos sem acertador</h2>\n<p>É o oitavo concurso consecutivo sem ninguém marcar os sete números. A última aposta a levar o prêmio máximo foi no concurso 1356, sorteado em 25 de novembro.</p>\n<p>Nas faixas menores, 55 apostas acertaram seis dezenas e recebem R$ 2.002,95 cada. Com cinco acertos, 2.061 apostas ganham R$ 25, e 24.971 apostas com quatro acertos levam R$ 5. Quem escolheu Dezembro, 89.952 apostas, tem direito a R$ 2,50. A arrecadação do concurso foi de R$ 2.114.275. Como a faixa principal acumulou, o valor destinado a ela passa para o próximo sorteio.</p>\n\n<h2>Resultado concentrado nos números baixos</h2>\n<p>Cinco das sete dezenas ficaram entre 02 e 13, o que deixou a soma do resultado em 89. Foram quatro pares e três ímpares, com uma dupla em sequência, 04 e 05. A 26 foi a única repetida do concurso anterior.</p>\n<p>A 13 encerrou uma ausência de oito concursos. Até a véspera, ela era a segunda dezena mais atrasada da loteria. A 05 voltou depois de seis concursos, e a 09, depois de quatro. No ranking histórico, a 04 é a quinta dezena mais frequente, com 325 aparições, enquanto a 30 está entre as menos sorteadas, com 294.</p>\n<p>A 10 segue sem sair e soma 13 concursos de ausência, à frente da 22 (8), da 17 (7), da 14 e da 31 (6 cada). Os sorteios são independentes, e esses números servem só para acompanhar o comportamento do jogo.</p>\n\n<h2>Próximo sorteio</h2>\n<p>O <a href=\"/dia-de-sorte/concurso/1365/\">concurso 1365</a> será sorteado no domingo (6). Para concorrer aos R$ 2 milhões, é preciso apostar até as 19h (horário de Brasília). O jogo mínimo, com sete números e um mês, custa R$ 2,50. Aposte com moderação.</p>\n<p>Confira o <a href=\"/dia-de-sorte/concurso/1364/\">resultado completo</a>, <a href=\"/dia-de-sorte/conferir/\">verifique seu jogo</a> ou veja as <a href=\"/dia-de-sorte/estatisticas/\">estatísticas do Dia de Sorte</a>.</p>",
+  "tags": [
+    "Dia de Sorte",
+    "Dia de Sorte 1364",
+    "resultado Dia de Sorte",
+    "Dia de Sorte acumulada"
+  ],
+  "imagemAlt": "Dezenas sorteadas no concurso 1364 da Dia de Sorte: 02 - 04 - 05 - 09 - 13 - 26 - 30",
+  "video": {
+    "youtubeId": "4K01eYhQXz8",
+    "titulo": "Loterias Caixa | 04/12/2026",
+    "publicado": "2026-12-04T20:00:00-03:00"
+  },
+  "dados": {
+    "dezenas": [
+      2,
+      4,
+      5,
+      9,
+      13,
+      26,
+      30
+    ],
+    "dezenas_ordem": [
+      30,
+      4,
+      2,
+      26,
+      9,
+      5,
+      13
+    ],
+    "dezenas2": null,
+    "extra": {
+      "mes": "Dezembro"
+    },
+    "premiacoes": [
+      {
+        "faixa": 1,
+        "descricao": "7 acertos",
+        "ganhadores": 0,
+        "premio": 0
+      },
+      {
+        "faixa": 2,
+        "descricao": "6 acertos",
+        "ganhadores": 55,
+        "premio": 2002.95
+      },
+      {
+        "faixa": 3,
+        "descricao": "5 acertos",
+        "ganhadores": 2061,
+        "premio": 25
+      },
+      {
+        "faixa": 4,
+        "descricao": "4 acertos",
+        "ganhadores": 24971,
+        "premio": 5
+      },
+      {
+        "faixa": 5,
+        "descricao": "Mês da Sorte",
+        "ganhadores": 89952,
+        "premio": 2.5
+      }
+    ],
+    "acumulado": true,
+    "arrecadacao": 2114275,
+    "proximo_numero": 1365,
+    "proximo_data": "2026-12-06",
+    "proximo_estimativa": 2000000,
+    "acumulado_especial": 0,
+    "local": "ESPAÇO DA SORTE — SÃO PAULO, SP",
+    "cidades_ganhadoras": null,
+    "especial": false
+  },
+  "fatos": [
+    {
+      "rotulo": "Faixa principal",
+      "valor": "Sem ganhador — acumulou"
+    },
+    {
+      "rotulo": "Prêmio estimado do concurso 1365",
+      "valor": "R$ 2 milhões"
+    },
+    {
+      "rotulo": "Pares e ímpares",
+      "valor": "4 pares · 3 ímpares"
+    },
+    {
+      "rotulo": "Soma das dezenas",
+      "valor": "89"
+    },
+    {
+      "rotulo": "Repetidas do concurso anterior",
+      "valor": "26"
+    },
+    {
+      "rotulo": "Dezena que mais tempo ficou sem sair",
+      "valor": "13 (8 concursos)"
+    },
+    {
+      "rotulo": "Mais atrasada após este sorteio",
+      "valor": "10 (13 concursos)"
+    },
+    {
+      "rotulo": "Concursos seguidos sem ganhador",
+      "valor": "8"
+    }
+  ]
+}
