@@ -1,0 +1,104 @@
+{
+  "slug": "super-sete-930-acumula-numero-4-tres-colunas",
+  "loteria": "super-sete",
+  "numero": 930,
+  "data": "2026-12-04",
+  "publicado": "2026-12-05T22:42:16-03:00",
+  "atualizado": "2026-12-05T22:42:16-03:00",
+  "titulo": "Super Sete 930 acumula com o número 4 em três colunas; prêmio vai a R$ 1,1 milhão",
+  "linhaFina": "Ninguém acertou as sete colunas (4, 0, 5, 0, 4, 4, 2) na sexta-feira (4). Duas apostas fizeram seis acertos e levam R$ 10.973,62 cada.",
+  "html": "<p>A <strong>Super Sete</strong> acumulou no concurso 930, sorteado na sexta-feira (4) no Espaço da Sorte, em São Paulo. Nenhuma aposta acertou os números das sete colunas, e o prêmio estimado para o próximo concurso, na segunda-feira (7), é de <strong>R$ 1,1 milhão</strong>. O resultado, da primeira à sétima coluna, foi <strong>4 - 0 - 5 - 0 - 4 - 4 - 2</strong>.</p>\n\n<h2>Seis acertos para duas apostas</h2>\n<p>Sem ganhador na faixa principal, o maior prêmio do concurso ficou com duas apostas que acertaram seis colunas. Cada uma vai receber R$ 10.973,62. Outras 28 apostas acertaram cinco colunas e levam R$ 1.119,75.</p>\n<p>Na faixa de quatro acertos, 340 apostas recebem R$ 92,21 cada, e 3.660 apostas que acertaram três colunas ganham R$ 6. A arrecadação total do concurso foi de R$ 527.475.</p>\n\n<h2>Números baixos e repetidos</h2>\n<p>O resultado chamou atenção pela repetição. O número 4 apareceu em três colunas, a primeira, a quinta e a sexta, e o 0 saiu duas vezes, na segunda e na quarta coluna. Os outros dois números sorteados foram o 5, na terceira coluna, e o 2, na sétima.</p>\n<p>Nenhuma coluna teve número acima de 5, e a soma dos sete números ficou em 19. Na comparação com o concurso anterior, que teve 4 - 5 - 0 - 2 - 0 - 3 - 4, só a primeira coluna repetiu o mesmo número, o 4.</p>\n<p>Na Super Sete, cada coluna tem seu próprio sorteio, com números de 0 a 9. Por isso, é comum o mesmo número aparecer em mais de uma coluna. O sorteio de uma coluna não interfere no das outras, e nenhum padrão do resultado ajuda a prever o próximo.</p>\n\n<h2>Como funciona e quando apostar</h2>\n<p>O apostador escolhe pelo menos um número em cada uma das sete colunas. Há prêmios para quem acerta de três a sete colunas, e o valor da faixa principal acumula quando ninguém acerta todas.</p>\n<p>O <a href=\"/super-sete/concurso/931/\">concurso 931</a> será sorteado na segunda-feira (7), com prêmio estimado em R$ 1,1 milhão. As apostas vão até as 19h (horário de Brasília), nas lotéricas e nos canais digitais da Caixa, e a aposta mínima custa R$ 3. Lembre-se de apostar com moderação.</p>\n<p>Veja o <a href=\"/super-sete/concurso/930/\">resultado completo do concurso 930</a> ou <a href=\"/super-sete/conferir/\">confira sua aposta</a>.</p>",
+  "tags": [
+    "Super Sete",
+    "Super Sete 930",
+    "resultado Super Sete",
+    "Super Sete acumulada"
+  ],
+  "imagemAlt": "Dezenas sorteadas no concurso 930 da Super Sete: 4 - 0 - 5 - 0 - 4 - 4 - 2",
+  "video": {
+    "youtubeId": "4K01eYhQXz8",
+    "titulo": "Loterias Caixa | 04/12/2026",
+    "publicado": "2026-12-04T20:00:00-03:00"
+  },
+  "dados": {
+    "dezenas": [
+      4,
+      0,
+      5,
+      0,
+      4,
+      4,
+      2
+    ],
+    "dezenas_ordem": [
+      4,
+      0,
+      5,
+      0,
+      4,
+      4,
+      2
+    ],
+    "dezenas2": null,
+    "extra": null,
+    "premiacoes": [
+      {
+        "faixa": 1,
+        "descricao": "7 acertos",
+        "ganhadores": 0,
+        "premio": 0
+      },
+      {
+        "faixa": 2,
+        "descricao": "6 acertos",
+        "ganhadores": 2,
+        "premio": 10973.62
+      },
+      {
+        "faixa": 3,
+        "descricao": "5 acertos",
+        "ganhadores": 28,
+        "premio": 1119.75
+      },
+      {
+        "faixa": 4,
+        "descricao": "4 acertos",
+        "ganhadores": 340,
+        "premio": 92.21
+      },
+      {
+        "faixa": 5,
+        "descricao": "3 acertos",
+        "ganhadores": 3660,
+        "premio": 6
+      }
+    ],
+    "acumulado": true,
+    "arrecadacao": 527475,
+    "proximo_numero": 931,
+    "proximo_data": "2026-12-07",
+    "proximo_estimativa": 1100000,
+    "acumulado_especial": 0,
+    "local": "Espaço da Sorte em SAO PAULO, SP",
+    "cidades_ganhadoras": null,
+    "especial": false
+  },
+  "fatos": [
+    {
+      "rotulo": "Faixa principal",
+      "valor": "Sem ganhador — acumulou"
+    },
+    {
+      "rotulo": "Prêmio estimado do concurso 931",
+      "valor": "R$ 1,1 milhões"
+    },
+    {
+      "rotulo": "Soma dos números",
+      "valor": "19"
+    },
+    {
+      "rotulo": "Colunas repetidas do concurso anterior",
+      "valor": "1ª"
+    }
+  ]
+}
