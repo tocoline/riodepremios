@@ -1,0 +1,104 @@
+{
+  "slug": "super-sete-931-acumula-aposta-faz-seis-acertos",
+  "loteria": "super-sete",
+  "numero": 931,
+  "data": "2026-12-07",
+  "publicado": "2026-12-07T22:43:14-03:00",
+  "atualizado": "2026-12-07T22:43:14-03:00",
+  "titulo": "Super Sete 931 acumula, e uma aposta acerta seis colunas e ganha R$ 24.338,03",
+  "linhaFina": "O resultado de segunda-feira (7) foi 6 - 1 - 9 - 7 - 8 - 8 - 7. O prêmio estimado para quarta-feira (9) é de R$ 1,2 milhão.",
+  "html": "<p>Ninguém acertou as sete colunas do concurso 931 da <strong>Super Sete</strong>, sorteado nesta segunda-feira (7) em São Paulo, e o prêmio estimado para o próximo concurso subiu para <strong>R$ 1,2 milhão</strong>. Os números sorteados, da primeira à sétima coluna, foram <strong>6 - 1 - 9 - 7 - 8 - 8 - 7</strong>.</p>\n\n<h2>Uma aposta com seis colunas</h2>\n<p>O maior prêmio do concurso foi para uma única aposta, que acertou seis das sete colunas e vai receber R$ 24.338,03. Na faixa de cinco acertos, 31 apostas levam R$ 1.121,56 cada.</p>\n<p>Outras 416 apostas acertaram quatro colunas e recebem R$ 83,57, e 4.012 apostas com três acertos ganham R$ 6. A arrecadação do concurso foi de R$ 584.295. O sorteio foi realizado no Espaço da Sorte, na capital paulista, com transmissão pelos canais oficiais da Caixa.</p>\n\n<h2>Números altos, ao contrário de sexta</h2>\n<p>O resultado foi bem diferente do concurso anterior, que tinha saído com 4 - 0 - 5 - 0 - 4 - 4 - 2 e soma 19. Desta vez predominaram os números altos: cinco das sete colunas tiveram 7 ou mais, e a soma chegou a 46.</p>\n<p>O 8 apareceu em duas colunas seguidas, a quinta e a sexta, e o 7 em duas, a quarta e a sétima. Nenhuma coluna repetiu o número do concurso anterior, e o menor número do dia foi o 1, na segunda coluna.</p>\n<p>Cada coluna da Super Sete tem um sorteio próprio, com números de 0 a 9, então repetições dentro do mesmo resultado são esperadas. Um resultado não influencia o seguinte, e não existe combinação mais provável que outra.</p>\n\n<h2>Regras e próximo concurso</h2>\n<p>Para jogar, é preciso marcar ao menos um número em cada uma das sete colunas. Quem acerta de três a sete colunas é premiado. Como a faixa principal ficou sem ganhador, o valor reservado a ela passa para o concurso seguinte.</p>\n<p>O <a href=\"/super-sete/concurso/932/\">concurso 932</a> será sorteado na quarta-feira (9). As apostas podem ser feitas até as 19h (horário de Brasília), e o jogo mínimo custa R$ 3. Jogue com moderação.</p>\n<p>Veja o <a href=\"/super-sete/concurso/931/\">resultado completo do concurso 931</a> ou <a href=\"/super-sete/conferir/\">confira sua aposta</a>.</p>",
+  "tags": [
+    "Super Sete",
+    "Super Sete 931",
+    "resultado Super Sete",
+    "Super Sete acumulada"
+  ],
+  "imagemAlt": "Dezenas sorteadas no concurso 931 da Super Sete: 6 - 1 - 9 - 7 - 8 - 8 - 7",
+  "video": {
+    "youtubeId": "G5Tdp8a46ZA",
+    "titulo": "Loterias Caixa | 07/12/2026",
+    "publicado": "2026-12-07T20:00:00-03:00"
+  },
+  "dados": {
+    "dezenas": [
+      6,
+      1,
+      9,
+      7,
+      8,
+      8,
+      7
+    ],
+    "dezenas_ordem": [
+      6,
+      1,
+      9,
+      7,
+      8,
+      8,
+      7
+    ],
+    "dezenas2": null,
+    "extra": null,
+    "premiacoes": [
+      {
+        "faixa": 1,
+        "descricao": "7 acertos",
+        "ganhadores": 0,
+        "premio": 0
+      },
+      {
+        "faixa": 2,
+        "descricao": "6 acertos",
+        "ganhadores": 1,
+        "premio": 24338.03
+      },
+      {
+        "faixa": 3,
+        "descricao": "5 acertos",
+        "ganhadores": 31,
+        "premio": 1121.56
+      },
+      {
+        "faixa": 4,
+        "descricao": "4 acertos",
+        "ganhadores": 416,
+        "premio": 83.57
+      },
+      {
+        "faixa": 5,
+        "descricao": "3 acertos",
+        "ganhadores": 4012,
+        "premio": 6
+      }
+    ],
+    "acumulado": true,
+    "arrecadacao": 584295,
+    "proximo_numero": 932,
+    "proximo_data": "2026-12-09",
+    "proximo_estimativa": 1200000,
+    "acumulado_especial": 0,
+    "local": "Espaço da Sorte — SAO PAULO, SP",
+    "cidades_ganhadoras": null,
+    "especial": false
+  },
+  "fatos": [
+    {
+      "rotulo": "Faixa principal",
+      "valor": "Sem ganhador — acumulou"
+    },
+    {
+      "rotulo": "Prêmio estimado do concurso 932",
+      "valor": "R$ 1,2 milhões"
+    },
+    {
+      "rotulo": "Soma dos números",
+      "valor": "46"
+    },
+    {
+      "rotulo": "Colunas repetidas do concurso anterior",
+      "valor": "nenhuma"
+    }
+  ]
+}
