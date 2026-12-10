@@ -1,0 +1,104 @@
+{
+  "slug": "super-sete-932-zero-em-tres-colunas",
+  "loteria": "super-sete",
+  "numero": 932,
+  "data": "2026-12-09",
+  "publicado": "2026-12-09T22:43:17-03:00",
+  "atualizado": "2026-12-09T22:43:17-03:00",
+  "titulo": "Super Sete 932 acumula com o zero em três colunas; prêmio estimado sobe para R$ 1,3 milhão",
+  "linhaFina": "O resultado da quarta-feira (9) foi 0 - 8 - 5 - 9 - 1 - 0 - 0. Uma única aposta acertou seis colunas e leva R$ 21.699,82.",
+  "html": "<p>A <strong>Super Sete</strong> acumulou no concurso 932, sorteado nesta quarta-feira (9) em São Paulo. Ninguém acertou as sete colunas, e o prêmio estimado para sexta-feira (11) subiu para <strong>R$ 1,3 milhão</strong>. Os números sorteados, da primeira à sétima coluna, foram <strong>0 - 8 - 5 - 9 - 1 - 0 - 0</strong>.</p>\n\n<h2>Três zeros no resultado</h2>\n<p>O 0 apareceu em três colunas: na primeira e nas duas últimas, a sexta e a sétima. As outras colunas tiveram 8, 5, 9 e 1, e a soma dos sete números ficou em 23.</p>\n<p>Na comparação com o concurso 931, de segunda-feira (7), que teve 6 - 1 - 9 - 7 - 8 - 8 - 7, nenhuma coluna repetiu o mesmo número. O 9 e o 8 voltaram a aparecer, mas em colunas diferentes, o que não conta como repetição na Super Sete.</p>\n<p>Cada coluna tem um sorteio próprio, com números de 0 a 9. Por isso, é comum o mesmo número sair em mais de uma coluna no mesmo concurso. Os sorteios são independentes, e nenhum número tem mais chance que outro em qualquer coluna.</p>\n\n<h2>Uma aposta com seis acertos</h2>\n<p>O maior prêmio do concurso ficou com uma única aposta, que acertou seis colunas e vai receber R$ 21.699,82. Na faixa de cinco acertos, 34 apostas levam R$ 911,75 cada.</p>\n<p>Com quatro colunas certas, 487 apostas recebem R$ 63,65, e 3.894 apostas que acertaram três colunas ganham R$ 6. A arrecadação do concurso foi de R$ 525.300. O sorteio aconteceu no Espaço da Sorte, na capital paulista, e foi transmitido pelos canais oficiais da Caixa.</p>\n\n<h2>Como jogar e próximo sorteio</h2>\n<p>Na Super Sete, o apostador marca ao menos um número em cada uma das sete colunas. Há prêmios para quem acerta de três a sete colunas, e a faixa principal acumula quando ninguém acerta todas, como aconteceu desta vez.</p>\n<p>O <a href=\"/super-sete/concurso/933/\">concurso 933</a> será sorteado na sexta-feira (11). As apostas vão até as 19h (horário de Brasília), nas lotéricas e nos canais digitais da Caixa, e a aposta mínima custa R$ 3. Jogue com moderação.</p>\n<p>Confira o <a href=\"/super-sete/concurso/932/\">resultado completo do concurso 932</a> ou <a href=\"/super-sete/conferir/\">verifique sua aposta</a>.</p>",
+  "tags": [
+    "Super Sete",
+    "Super Sete 932",
+    "resultado Super Sete",
+    "Super Sete acumulada"
+  ],
+  "imagemAlt": "Dezenas sorteadas no concurso 932 da Super Sete: 0 - 8 - 5 - 9 - 1 - 0 - 0",
+  "video": {
+    "youtubeId": "8Wy6AvPMFqs",
+    "titulo": "Loterias Caixa | 09/12/2026",
+    "publicado": "2026-12-09T20:00:00-03:00"
+  },
+  "dados": {
+    "dezenas": [
+      0,
+      8,
+      5,
+      9,
+      1,
+      0,
+      0
+    ],
+    "dezenas_ordem": [
+      0,
+      8,
+      5,
+      9,
+      1,
+      0,
+      0
+    ],
+    "dezenas2": null,
+    "extra": null,
+    "premiacoes": [
+      {
+        "faixa": 1,
+        "descricao": "7 acertos",
+        "ganhadores": 0,
+        "premio": 0
+      },
+      {
+        "faixa": 2,
+        "descricao": "6 acertos",
+        "ganhadores": 1,
+        "premio": 21699.82
+      },
+      {
+        "faixa": 3,
+        "descricao": "5 acertos",
+        "ganhadores": 34,
+        "premio": 911.75
+      },
+      {
+        "faixa": 4,
+        "descricao": "4 acertos",
+        "ganhadores": 487,
+        "premio": 63.65
+      },
+      {
+        "faixa": 5,
+        "descricao": "3 acertos",
+        "ganhadores": 3894,
+        "premio": 6
+      }
+    ],
+    "acumulado": true,
+    "arrecadacao": 525300,
+    "proximo_numero": 933,
+    "proximo_data": "2026-12-11",
+    "proximo_estimativa": 1300000,
+    "acumulado_especial": 0,
+    "local": "Espaço da Sorte — SAO PAULO, SP",
+    "cidades_ganhadoras": null,
+    "especial": false
+  },
+  "fatos": [
+    {
+      "rotulo": "Faixa principal",
+      "valor": "Sem ganhador — acumulou"
+    },
+    {
+      "rotulo": "Prêmio estimado do concurso 933",
+      "valor": "R$ 1,3 milhões"
+    },
+    {
+      "rotulo": "Soma dos números",
+      "valor": "23"
+    },
+    {
+      "rotulo": "Colunas repetidas do concurso anterior",
+      "valor": "nenhuma"
+    }
+  ]
+}
