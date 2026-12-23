@@ -195,6 +195,8 @@
     '.rpk-modal .rpk-btn{width:100%;font-size:17px;padding:17px}' +
     '.rpk-modal .rpk-no{display:block;margin:14px auto 0;background:none;border:0;color:#8fae9f;font-size:13px;text-decoration:underline;cursor:pointer}' +
     '.rpk-modal .rpk-emo{font-size:44px;line-height:1}' +
+    '.rpk-menu-top{font-size:13.5px;line-height:1.2;margin-right:6px;align-self:center}' +
+    '@media (max-width:1199px){.rpk-menu-top{display:none}}' +
     '.rpk-menu{background:linear-gradient(180deg,#ffd979,#f2b33d);color:#2a1700!important;font-weight:800;border-radius:999px;padding:6px 14px!important;text-decoration:none;white-space:nowrap}' +
     '@media (max-width:700px){' +
       '.rpk-card{grid-template-columns:1fr;text-align:left}' +
@@ -398,14 +400,14 @@
   function itemMenu() {
     if ($('.rpk-menu')) return;
     var pos = 'menu';
-    var nav = $('header .nav');
-    if (nav) {
+    var act = $('header .hdr-act');
+    if (act) {
       var a = document.createElement('a');
-      a.className = 'nav-a rpk-menu';
+      a.className = 'rpk-menu rpk-menu-top';
       a.href = link(pos); a.rel = 'sponsored';
       a.textContent = '🍀 Kit ' + PRECO;
       a.addEventListener('click', function () { track(pos); });
-      nav.appendChild(a);
+      act.insertBefore(a, act.firstChild);
     }
     var mnav = $('#mnav .wrap');
     if (mnav) {
