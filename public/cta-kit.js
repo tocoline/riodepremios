@@ -254,8 +254,13 @@
     }
     return n;
   }
-  function depois(alvo, node) { if (alvo && alvo.parentNode) { alvo.parentNode.insertBefore(node, alvo.nextSibling); return true; } return false; }
-  function antes(alvo, node) { if (alvo && alvo.parentNode) { alvo.parentNode.insertBefore(node, alvo); return true; } return false; }
+  // no nível do <main>, o card vai dentro de um .wrap (mesmas margens laterais do conteúdo)
+  function emWrap(pai, node) {
+    if (pai && pai.id === 'conteudo') { var w = document.createElement('div'); w.className = 'wrap rpk-wrap'; w.appendChild(node); return w; }
+    return node;
+  }
+  function depois(alvo, node) { if (alvo && alvo.parentNode) { alvo.parentNode.insertBefore(emWrap(alvo.parentNode, node), alvo.nextSibling); return true; } return false; }
+  function antes(alvo, node) { if (alvo && alvo.parentNode) { alvo.parentNode.insertBefore(emWrap(alvo.parentNode, node), alvo); return true; } return false; }
   // bloco de nível superior do <main> que contém o elemento (para o card ocupar a largura do conteúdo)
   function blocoDe(elm) {
     var main = $('#conteudo');
@@ -285,7 +290,7 @@
         if (faq) antes(blocoDe(faq) || faq, card(GERAL, 'home_antes_faq', true));
         break;
       case 'concurso':
-        ok = depoisNoWrap($('.rc'), card(c, 'concurso_apos_resultado'));
+        ok = depois(blocoDe($('.rc')), card(c, 'concurso_apos_resultado'));
         if (faq) antes(blocoDe(faq) || faq, card(antesDaVirada ? VIRADA : GERAL, 'concurso_final', true));
         break;
       case 'conferir':
@@ -304,7 +309,7 @@
       var bl = $$(':scope > section, :scope > article, :scope > div.wrap:not(.phero)', main);
       var alvo = bl[1] || bl[0];
       if (!depois(alvo, card(c, TIPO + '_inline'))) {
-        if (!(faq && antes(blocoDe(faq) || faq, card(c, TIPO + '_inline')))) main.appendChild(card(c, TIPO + '_inline'));
+        if (!(faq && antes(blocoDe(faq) || faq, card(c, TIPO + '_inline')))) main.appendChild(emWrap(main, card(c, TIPO + '_inline')));
       }
     }
   }
